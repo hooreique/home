@@ -8,10 +8,16 @@
     hvim.url         = "github:hooreique/hvim";
     saseo.url        = "github:hooreique/saseo";
     bpr.url          = "github:hooreique/bpr";
+
+    # For nixos-gnome
+    nixpkgs-de.url = "https://flakehub.com/f/NixOS/nixpkgs/0.1";
+    nur.url        = "github:nix-community/NUR";
+    soop.url       = "github:hooreique/soop";
+    helium.url     = "github:hooreique/helium";
   };
 
   outputs = inputs: let
-    system = "aarch64-linux";
+    system = "x86_64-linux";
   in {
     homeConfigurations.song = inputs.home-manager.lib.homeManagerConfiguration {
       pkgs = import inputs.nixpkgs {
@@ -23,15 +29,26 @@
         ];
       };
       extraSpecialArgs = {
+        de-pkgs = import inputs.nixpkgs-de {
+          inherit system;
+          config.allowUnfree = true;
+          overlays = [
+            inputs.nur.overlays.default
+            inputs.soop.overlays.default
+            inputs.helium.overlays.default
+          ];
+        };
       };
       modules = [
         inputs.bpr.homeManagerModules.default
+        inputs.helium.homeManagerModules.default
         {
           home.username = "song";
           home.homeDirectory = "/home/song";
         }
         ./home.nix
         ./home-linux.nix
+        ./home-nixos-gnome.nix
       ];
     };
   };
