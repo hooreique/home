@@ -7,6 +7,7 @@
     fall.url         = "github:hooreique/fall";
     hvim.url         = "github:hooreique/hvim";
     saseo.url        = "github:hooreique/saseo";
+    bpr.url          = "github:hooreique/bpr";
   };
 
   outputs = inputs: let
@@ -24,6 +25,7 @@
       extraSpecialArgs = {
       };
       modules = [
+        inputs.bpr.homeManagerModules.default
         {
           home.username = "song";
           home.homeDirectory = "/home/song";
